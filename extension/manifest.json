@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "SEO Lupa — Page Analysis for Google & Yandex",
+  "short_name": "SEO Lupa",
+  "version": "1.0.6",
+  "description": "Локальный SEO-анализ страницы: метатеги, индексация, ссылки, изображения, разметка. Без рекламы и телеметрии.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "SEO Lupa",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "webRequest",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "contentSettings",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.ru/search*",
+        "https://www.google.by/search*",
+        "https://www.google.kz/search*",
+        "https://www.google.com.ua/search*",
+        "https://www.google.de/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.fr/search*",
+        "https://www.google.es/search*",
+        "https://www.google.it/search*",
+        "https://www.google.pl/search*",
+        "https://www.google.com.tr/search*",
+        "https://yandex.ru/search/*",
+        "https://yandex.com/search/*",
+        "https://yandex.by/search/*",
+        "https://yandex.kz/search/*",
+        "https://yandex.com.tr/search/*",
+        "https://ya.ru/search/*"
+      ],
+      "js": [
+        "serp.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
